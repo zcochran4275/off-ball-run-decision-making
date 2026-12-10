@@ -1,0 +1,30 @@
+{
+ "ade": 1.287593126296997,
+ "fde": 2.9085915088653564,
+ "dur_ae": 9.654027938842773,
+ "swap_gap": 1.6557002067565918,
+ "spread_ratio": {
+  "fwd": 0.8142445394419082,
+  "lat_in": 0.7419259991184161,
+  "heading_deg": 0.9716790269347964,
+  "path_len": 1.475488559371432
+ },
+ "recognise": {
+  "true_type": 0.43475126171593365,
+  "all_requested": 0.206056236481615,
+  "real_test_paths": 0.4030281182408075
+ },
+ "len_ratio_mean": 1.0261882713391635,
+ "len_ratio_by_type": {
+  "behind": 0.959,
+  "coming_short": 1.037,
+  "cross_receiver": 1.082,
+  "dropping_off": 0.963,
+  "overlap": 0.983,
+  "pulling_half_space": 1.06,
+  "pulling_wide": 1.029,
+  "run_ahead_of_the_ball": 0.966,
+  "support": 0.997,
+  "underlap": 1.186
+ }
+}

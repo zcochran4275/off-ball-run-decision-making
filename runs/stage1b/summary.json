@@ -1,0 +1,199 @@
+{
+  "args": {
+    "neg_rate": 0.1,
+    "epochs": 12,
+    "bs": 32,
+    "lr": 0.001,
+    "hidden": 64,
+    "seed": 0
+  },
+  "best_val_log_loss": 0.057863337241814375,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.27522130656120536,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.013417483515409197,
+      "val_average_precision": 0.14977625582776824,
+      "val_roc_auc": 0.9060130445983524,
+      "val_brier": 0.015267765675291672,
+      "val_log_loss": 0.06301803468973981,
+      "val_top_5pct_run_rate": 0.14780100937274693
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.24673756488073673,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.021005728192376387,
+      "val_average_precision": 0.17015255298610668,
+      "val_roc_auc": 0.9119974332048552,
+      "val_brier": 0.015087176764106596,
+      "val_log_loss": 0.061723260103632424,
+      "val_top_5pct_run_rate": 0.14563806777217014
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.24107675580014973,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.014910762052863428,
+      "val_average_precision": 0.18905476544438274,
+      "val_roc_auc": 0.9179889526770042,
+      "val_brier": 0.014751045160717475,
+      "val_log_loss": 0.06015621244955232,
+      "val_top_5pct_run_rate": 0.15428983417447728
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.23447718628754438,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.013389937423664426,
+      "val_average_precision": 0.2043077162447752,
+      "val_roc_auc": 0.917121489299785,
+      "val_brier": 0.014614103882790695,
+      "val_log_loss": 0.06132790551615216,
+      "val_top_5pct_run_rate": 0.16113914924297043
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2269440420241382,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.01487617198167907,
+      "val_average_precision": 0.21211499628005112,
+      "val_roc_auc": 0.9242587934947201,
+      "val_brier": 0.014508252811759182,
+      "val_log_loss": 0.05851797421487752,
+      "val_top_5pct_run_rate": 0.16943042537851477
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.22226659063273255,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.015162117254492917,
+      "val_average_precision": 0.22394696598834807,
+      "val_roc_auc": 0.9259201763976379,
+      "val_brier": 0.0143541255094935,
+      "val_log_loss": 0.057863337241814375,
+      "val_top_5pct_run_rate": 0.17664023071377072
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2156239239541927,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.01866392800576664,
+      "val_average_precision": 0.21584186995059812,
+      "val_roc_auc": 0.9260088028706709,
+      "val_brier": 0.014535090852210306,
+      "val_log_loss": 0.05828526869111919,
+      "val_top_5pct_run_rate": 0.17700072098053352
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.21064601415100526,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.023092483925499736,
+      "val_average_precision": 0.22797214664466012,
+      "val_roc_auc": 0.9270698380959208,
+      "val_brier": 0.014947760989795356,
+      "val_log_loss": 0.059181826276200236,
+      "val_top_5pct_run_rate": 0.17591925018024512
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.20400154804986603,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.016864203347443783,
+      "val_average_precision": 0.2303521452960469,
+      "val_roc_auc": 0.926983822647202,
+      "val_brier": 0.014415151852756639,
+      "val_log_loss": 0.05826688343268973,
+      "val_top_5pct_run_rate": 0.17591925018024512
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.1987255786738868,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.0215327246497846,
+      "val_average_precision": 0.22767364403583934,
+      "val_roc_auc": 0.9276415139573492,
+      "val_brier": 0.015078292339448367,
+      "val_log_loss": 0.05947607589124523,
+      "val_top_5pct_run_rate": 0.1777217015140591
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.19364697839166634,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.0172537715236518,
+      "val_average_precision": 0.23236971121452485,
+      "val_roc_auc": 0.9278861985843816,
+      "val_brier": 0.014427955946241945,
+      "val_log_loss": 0.05813952429616061,
+      "val_top_5pct_run_rate": 0.1777217015140591
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.19146858902737904,
+      "val_rows": 55463,
+      "val_base_rate": 0.01671384526621351,
+      "val_mean_p": 0.01711291899604301,
+      "val_average_precision": 0.23426249201646074,
+      "val_roc_auc": 0.927782153221553,
+      "val_brier": 0.01444393330866675,
+      "val_log_loss": 0.05824087858649719,
+      "val_top_5pct_run_rate": 0.1784426820475847
+    }
+  ],
+  "rows_scored": 378519,
+  "rows_without_window": 672,
+  "train": {
+    "rows": 264068,
+    "base_rate": 0.016541193934895556,
+    "mean_p": 0.01540326218044105,
+    "average_precision": 0.2568965092137148,
+    "roc_auc": 0.9395139066667513,
+    "brier": 0.013881750292234237,
+    "log_loss": 0.05416879166384939,
+    "top_5pct_run_rate": 0.18865495304453195
+  },
+  "val": {
+    "rows": 55463,
+    "base_rate": 0.01671384526621351,
+    "mean_p": 0.015162117245871585,
+    "average_precision": 0.22394696598834807,
+    "roc_auc": 0.9259201763976378,
+    "brier": 0.01435412546465566,
+    "log_loss": 0.05786333716256793,
+    "top_5pct_run_rate": 0.17664023071377072
+  },
+  "test": {
+    "rows": 58988,
+    "base_rate": 0.016020207499830474,
+    "mean_p": 0.014533109801269284,
+    "average_precision": 0.23836608062441725,
+    "roc_auc": 0.9346302189573559,
+    "brier": 0.01361420239088517,
+    "log_loss": 0.05411199604004849,
+    "top_5pct_run_rate": 0.17864406779661016
+  },
+  "test_match_mean": {
+    "rows": 19662.666666666668,
+    "base_rate": 0.016153949020569297,
+    "mean_p": 0.01472991926868091,
+    "average_precision": 0.23994821447650658,
+    "roc_auc": 0.9327851907448156,
+    "brier": 0.013739433365294951,
+    "log_loss": 0.054790588233766487,
+    "top_5pct_run_rate": 0.17905887464064196
+  }
+}

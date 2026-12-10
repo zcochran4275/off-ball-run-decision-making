@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obrdm"
+version = "0.1.0"
+description = "Off-ball run decision making: common run moments, run choice and optimal runs from SkillCorner tracking data"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["data: needs downloaded SkillCorner data (skipped when it is missing)"]

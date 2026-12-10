@@ -1,0 +1,259 @@
+1996436: ok 373 samples
+1953632: ok 429 samples
+1899585: ok 438 samples
+1986691: ok 439 samples
+1959846: ok 460 samples
+2006229: ok 467 samples
+1925299: ok 470 samples
+1996435: ok 487 samples
+1874553: ok 490 samples
+2006363: ok 497 samples
+1927964: ok 505 samples
+1886347: ok 548 samples
+2010085: ok 392 samples
+2007448: ok 471 samples
+2016236: ok 399 samples
+2011166: ok 428 samples
+2017461: ok 422 samples
+2007721: ok 488 samples
+2013725: ok 478 samples
+2015213: ok 518 samples
+1874553 490
+1886347 548
+1899585 438
+1925299 470
+1927964 505
+1953632 429
+1959846 460
+1986691 439
+1996435 487
+1996436 373
+2006229 467
+2006363 497
+2007448 471
+2007721 488
+2010085 392
+2011166 428
+2013725 478
+2015213 518
+2016236 399
+2017461 422
+9199 samples; retained NaN 0.107
+            n  retained    danger        dur
+type_id                                     
+0         704  0.759934  0.223011  29.407670
+1        1218  0.886087  0.018883  21.761905
+2         886  0.806647  0.339729  33.825056
+3        1012  0.942446  0.011858  21.938735
+4         286  0.873518  0.160839  38.265734
+5         275  0.903475  0.050909  22.269091
+6         591  0.911602  0.021997  25.930626
+7        2499  0.840657  0.124450  26.394158
+8        1513  0.834711  0.165896  27.456048
+9         215  0.877660  0.134884  29.693023
+duration pctiles (frames): [23.0, 48.0, 79.0]
+9215 runs; retained NaN 0.107
+train 6408 val 1404 test 1387 runs on cuda
+path-type classifier on real train paths: top-1 0.432
+ep  0 loss 11.299 val ADE 2.66 FDE 5.33 dur_ae 11.0 (7s)
+ep  1 loss 6.912 val ADE 1.85 FDE 3.90 dur_ae 10.3 (6s)
+ep  2 loss 5.561 val ADE 1.73 FDE 3.59 dur_ae 10.5 (6s)
+ep  3 loss 5.007 val ADE 1.52 FDE 3.21 dur_ae 10.2 (6s)
+ep  4 loss 4.717 val ADE 1.58 FDE 3.28 dur_ae 10.5 (6s)
+ep  5 loss 4.467 val ADE 1.46 FDE 3.10 dur_ae 11.2 (6s)
+ep  6 loss 4.331 val ADE 1.43 FDE 2.98 dur_ae 9.8 (6s)
+ep  7 loss 4.113 val ADE 1.38 FDE 2.98 dur_ae 10.2 (6s)
+ep  8 loss 3.992 val ADE 1.37 FDE 3.00 dur_ae 9.6 (6s)
+ep  9 loss 3.897 val ADE 1.30 FDE 2.88 dur_ae 9.5 (6s)
+ep 10 loss 3.795 val ADE 1.28 FDE 2.85 dur_ae 9.5 (6s)
+ep 11 loss 3.747 val ADE 1.27 FDE 2.85 dur_ae 9.4 (6s)
+{
+ "args": {
+  "name": "f2_early",
+  "readout": "runner",
+  "use_type": 1,
+  "K": 1,
+  "hidden": 64,
+  "epochs": 12,
+  "bs": 32,
+  "lr": 0.001,
+  "knn": 6,
+  "stride": 2,
+  "no_cv": false,
+  "per_type_head": true,
+  "film_init": 0.0,
+  "lam_end": 0.0,
+  "dur_asym": 2.0,
+  "early_w": 3.0,
+  "lam_v0": 0.0,
+  "cv_gate": false,
+  "cv_scale": 0.5,
+  "type_drop": 0.0,
+  "type_token": true,
+  "lam_con": 2.0,
+  "huber": false,
+  "dropout": 0.1,
+  "wd": 0.0,
+  "balance": false,
+  "seed": 0,
+  "max_runs": 0
+ },
+ "best_val": 1.2734190225601196,
+ "test": {
+  "ade_min": 1.2901867628097534,
+  "fde_min": 2.8942806720733643,
+  "ade_top": 1.2901867628097534,
+  "fde_top": 2.8942806720733643,
+  "dur_ae": 9.50650405883789
+ },
+ "test_cv_baseline": {
+  "ade": 2.22456431388855,
+  "fde": 5.1255412101745605
+ },
+ "type_sensitivity_m_at_4s": 7.282492160797119
+}
+train 6408 val 1404 test 1387 runs on cuda
+path-type classifier on real train paths: top-1 0.428
+ep  0 loss 11.385 val ADE 2.82 FDE 5.66 dur_ae 11.0 (6s)
+ep  1 loss 7.218 val ADE 1.80 FDE 3.85 dur_ae 10.9 (6s)
+ep  2 loss 5.586 val ADE 1.73 FDE 3.65 dur_ae 10.4 (6s)
+ep  3 loss 5.093 val ADE 1.57 FDE 3.38 dur_ae 10.4 (6s)
+ep  4 loss 4.741 val ADE 1.52 FDE 3.19 dur_ae 10.6 (6s)
+ep  5 loss 4.523 val ADE 1.58 FDE 3.22 dur_ae 10.8 (6s)
+ep  6 loss 4.307 val ADE 1.49 FDE 3.09 dur_ae 11.0 (6s)
+ep  7 loss 4.144 val ADE 1.42 FDE 2.99 dur_ae 9.6 (6s)
+ep  8 loss 3.984 val ADE 1.29 FDE 2.84 dur_ae 10.3 (6s)
+ep  9 loss 3.888 val ADE 1.30 FDE 2.88 dur_ae 9.7 (6s)
+ep 10 loss 3.799 val ADE 1.29 FDE 2.86 dur_ae 9.6 (6s)
+ep 11 loss 3.773 val ADE 1.27 FDE 2.84 dur_ae 9.7 (6s)
+{
+ "args": {
+  "name": "f2_early_s1",
+  "readout": "runner",
+  "use_type": 1,
+  "K": 1,
+  "hidden": 64,
+  "epochs": 12,
+  "bs": 32,
+  "lr": 0.001,
+  "knn": 6,
+  "stride": 2,
+  "no_cv": false,
+  "per_type_head": true,
+  "film_init": 0.0,
+  "lam_end": 0.0,
+  "dur_asym": 2.0,
+  "early_w": 3.0,
+  "lam_v0": 0.0,
+  "cv_gate": false,
+  "cv_scale": 0.5,
+  "type_drop": 0.0,
+  "type_token": true,
+  "lam_con": 2.0,
+  "huber": false,
+  "dropout": 0.1,
+  "wd": 0.0,
+  "balance": false,
+  "seed": 1,
+  "max_runs": 0
+ },
+ "best_val": 1.2714959383010864,
+ "test": {
+  "ade_min": 1.297876000404358,
+  "fde_min": 2.94514799118042,
+  "ade_top": 1.297876000404358,
+  "fde_top": 2.94514799118042,
+  "dur_ae": 9.750020027160645
+ },
+ "test_cv_baseline": {
+  "ade": 2.22456431388855,
+  "fde": 5.1255412101745605
+ },
+ "type_sensitivity_m_at_4s": 7.319467544555664
+}
+train 6408 val 1404 test 1387 runs on cuda
+path-type classifier on real train paths: top-1 0.430
+ep  0 loss 10.857 val ADE 2.34 FDE 4.90 dur_ae 10.7 (7s)
+ep  1 loss 6.534 val ADE 1.85 FDE 3.84 dur_ae 11.4 (7s)
+ep  2 loss 5.396 val ADE 1.68 FDE 3.48 dur_ae 10.7 (8s)
+ep  3 loss 4.975 val ADE 1.52 FDE 3.32 dur_ae 10.6 (8s)
+ep  4 loss 4.626 val ADE 1.53 FDE 3.25 dur_ae 10.0 (7s)
+ep  5 loss 4.440 val ADE 1.42 FDE 3.07 dur_ae 10.1 (8s)
+ep  6 loss 4.251 val ADE 1.38 FDE 3.02 dur_ae 10.1 (7s)
+ep  7 loss 4.082 val ADE 1.45 FDE 3.09 dur_ae 9.6 (8s)
+ep  8 loss 3.948 val ADE 1.33 FDE 2.94 dur_ae 9.3 (7s)
+ep  9 loss 3.839 val ADE 1.30 FDE 2.88 dur_ae 9.3 (7s)
+ep 10 loss 3.783 val ADE 1.28 FDE 2.86 dur_ae 9.5 (7s)
+ep 11 loss 3.729 val ADE 1.28 FDE 2.85 dur_ae 9.5 (7s)
+{
+ "args": {
+  "name": "f2_early_s2",
+  "readout": "runner",
+  "use_type": 1,
+  "K": 1,
+  "hidden": 64,
+  "epochs": 12,
+  "bs": 32,
+  "lr": 0.001,
+  "knn": 6,
+  "stride": 2,
+  "no_cv": false,
+  "per_type_head": true,
+  "film_init": 0.0,
+  "lam_end": 0.0,
+  "dur_asym": 2.0,
+  "early_w": 3.0,
+  "lam_v0": 0.0,
+  "cv_gate": false,
+  "cv_scale": 0.5,
+  "type_drop": 0.0,
+  "type_token": true,
+  "lam_con": 2.0,
+  "huber": false,
+  "dropout": 0.1,
+  "wd": 0.0,
+  "balance": false,
+  "seed": 2,
+  "max_runs": 0
+ },
+ "best_val": 1.2790287733078003,
+ "test": {
+  "ade_min": 1.287593126296997,
+  "fde_min": 2.9085915088653564,
+  "ade_top": 1.287593126296997,
+  "fde_top": 2.9085915088653564,
+  "dur_ae": 9.654027938842773
+ },
+ "test_cv_baseline": {
+  "ade": 2.22456431388855,
+  "fde": 5.1255412101745605
+ },
+ "type_sensitivity_m_at_4s": 7.495671272277832
+}
+
+real test paths recognised by the classifier: 0.403
+               ade    fde  dur_ae  swap_gap  spread_fwd  spread_lat_in  spread_heading_deg  spread_path_len  recog_true  recog_all  len_ratio
+f2_early     1.290  2.894   9.507     1.637       0.823          0.768               0.919            1.477       0.435      0.199      0.999
+f2_early_s1  1.298  2.945   9.750     1.627       0.790          0.737               0.935            1.380       0.446      0.203      1.014
+f2_early_s2  1.288  2.909   9.654     1.656       0.814          0.742               0.972            1.475       0.435      0.206      1.026
+Traceback (most recent call last):
+  File "C:\Users\zcoch\off-ball-run-decision-making\scripts\eval_type_response.py", line 184, in <module>
+    main()
+  File "C:\Users\zcoch\off-ball-run-decision-making\scripts\eval_type_response.py", line 180, in main
+    pd.concat([old.drop(index=df.index, errors="ignore"), df]).to_csv(out)
+  File "C:\Users\zcoch\off-ball-run-decision-making\.venv\Lib\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zcoch\off-ball-run-decision-making\.venv\Lib\site-packages\pandas\core\generic.py", line 3989, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zcoch\off-ball-run-decision-making\.venv\Lib\site-packages\pandas\io\formats\format.py", line 1014, in to_csv
+    csv_formatter.save()
+  File "C:\Users\zcoch\off-ball-run-decision-making\.venv\Lib\site-packages\pandas\io\formats\csvs.py", line 251, in save
+    with get_handle(
+         ^^^^^^^^^^^
+  File "C:\Users\zcoch\off-ball-run-decision-making\.venv\Lib\site-packages\pandas\io\common.py", line 749, in get_handle
+    check_parent_directory(str(handle))
+  File "C:\Users\zcoch\off-ball-run-decision-making\.venv\Lib\site-packages\pandas\io\common.py", line 616, in check_parent_directory
+    raise OSError(rf"Cannot save file into a non-existent directory: '{parent}'")
+OSError: Cannot save file into a non-existent directory: 'runs\shape_analysis'

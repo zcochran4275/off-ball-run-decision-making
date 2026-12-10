@@ -1,0 +1,157 @@
+
+real test paths recognised by the classifier: 0.403
+               ade    fde  dur_ae  swap_gap  spread_fwd  spread_lat_in  spread_heading_deg  spread_path_len  recog_true  recog_all  len_ratio
+f2_early     1.290  2.894   9.507     1.637       0.823          0.768               0.919            1.477       0.435      0.199      0.999
+f2_early_s1  1.298  2.945   9.750     1.627       0.790          0.737               0.935            1.380       0.446      0.203      1.014
+f2_early_s2  1.288  2.909   9.654     1.656       0.814          0.742               0.972            1.475       0.435      0.206      1.026
+ep  0 loss 1.549 val top1 0.553 top3 0.884 nll 1.221 (8s)
+ep  1 loss 1.162 val top1 0.642 top3 0.914 nll 1.022 (6s)
+ep  2 loss 1.051 val top1 0.641 top3 0.929 nll 1.003 (6s)
+ep  3 loss 1.005 val top1 0.660 top3 0.935 nll 0.944 (6s)
+ep  4 loss 0.933 val top1 0.664 top3 0.940 nll 0.941 (5s)
+ep  5 loss 0.894 val top1 0.671 top3 0.934 nll 0.945 (5s)
+ep  6 loss 0.834 val top1 0.669 top3 0.936 nll 0.956 (5s)
+ep  7 loss 0.803 val top1 0.674 top3 0.930 nll 0.930 (5s)
+ep  8 loss 0.752 val top1 0.684 top3 0.942 nll 0.933 (5s)
+ep  9 loss 0.728 val top1 0.687 top3 0.945 nll 0.912 (5s)
+ep 10 loss 0.712 val top1 0.683 top3 0.944 nll 0.920 (5s)
+ep 11 loss 0.690 val top1 0.686 top3 0.944 nll 0.917 (5s)
+{
+ "args": {
+  "name": "b1_runner",
+  "readout": "runner",
+  "hidden": 64,
+  "epochs": 12,
+  "bs": 32,
+  "lr": 0.001,
+  "knn": 6,
+  "stride": 2,
+  "seed": 0
+ },
+ "best_val_nll": 0.9121867418289185,
+ "test": {
+  "top1": 0.684931506849315,
+  "top3": 0.9315068493150684,
+  "nll": 0.909298300743103,
+  "macro_recall": 0.5847769075123265
+ },
+ "test_prior": {
+  "top1": 0.3056957462148522,
+  "top3": 0.6063446286950253,
+  "nll": 2.0274483744418332,
+  "macro_recall": 0.1
+ },
+ "test_lightgbm": {
+  "top1": 0.6250901225666907,
+  "top3": 0.8983417447728911,
+  "nll": 1.084589399958268,
+  "macro_recall": 0.5001240636229205
+ }
+}
+xthreat train mean 0.0233 std 0.0452; xpass mean 0.758
+ep  0 loss ret 0.506 xt 0.179 | val xpass R2 0.557 MAE 0.119 | xthreat R2 0.278 MAE 0.0174 (8s)
+ep  1 loss ret 0.484 xt 0.149 | val xpass R2 0.595 MAE 0.112 | xthreat R2 0.355 MAE 0.0159 (7s)
+ep  2 loss ret 0.476 xt 0.142 | val xpass R2 0.651 MAE 0.106 | xthreat R2 0.393 MAE 0.0151 (6s)
+ep  3 loss ret 0.469 xt 0.135 | val xpass R2 0.658 MAE 0.100 | xthreat R2 0.454 MAE 0.0151 (6s)
+ep  4 loss ret 0.466 xt 0.131 | val xpass R2 0.659 MAE 0.098 | xthreat R2 0.446 MAE 0.0150 (5s)
+ep  5 loss ret 0.465 xt 0.127 | val xpass R2 0.671 MAE 0.097 | xthreat R2 0.439 MAE 0.0146 (5s)
+ep  6 loss ret 0.463 xt 0.122 | val xpass R2 0.690 MAE 0.096 | xthreat R2 0.491 MAE 0.0151 (5s)
+ep  7 loss ret 0.462 xt 0.121 | val xpass R2 0.687 MAE 0.096 | xthreat R2 0.464 MAE 0.0147 (6s)
+ep  8 loss ret 0.462 xt 0.119 | val xpass R2 0.691 MAE 0.095 | xthreat R2 0.505 MAE 0.0145 (5s)
+ep  9 loss ret 0.460 xt 0.115 | val xpass R2 0.688 MAE 0.094 | xthreat R2 0.493 MAE 0.0142 (5s)
+ep 10 loss ret 0.460 xt 0.112 | val xpass R2 0.692 MAE 0.094 | xthreat R2 0.484 MAE 0.0142 (5s)
+ep 11 loss ret 0.460 xt 0.110 | val xpass R2 0.694 MAE 0.094 | xthreat R2 0.496 MAE 0.0142 (5s)
+{
+ "best_val_r2_sum": 1.1965635418891907,
+ "test": {
+  "retention": {
+   "r2": 0.6579254865646362,
+   "mae": 0.09532488137483597,
+   "mae_train_mean": 0.1852962225675583,
+   "pearson": 0.8112705111491498,
+   "spearman": 0.8263795406343313
+  },
+  "xthreat": {
+   "r2": 0.5637814998626709,
+   "mae": 0.013545318506658077,
+   "mae_train_mean": 0.027690306305885315,
+   "pearson": 0.7641064185039402,
+   "spearman": 0.906981368362252
+  },
+  "xthreat_auc_vs_shot_or_goal": 0.789962222074291,
+  "calibration_retention": [
+   {
+    "mean_pred": 0.4648202657699585,
+    "obs_mean": 0.4585672616958618,
+    "n": 278
+   },
+   {
+    "mean_pred": 0.6603875160217285,
+    "obs_mean": 0.6731284856796265,
+    "n": 277
+   },
+   {
+    "mean_pred": 0.7708854675292969,
+    "obs_mean": 0.7673685550689697,
+    "n": 277
+   },
+   {
+    "mean_pred": 0.8712994456291199,
+    "obs_mean": 0.8858003616333008,
+    "n": 277
+   },
+   {
+    "mean_pred": 0.9548479318618774,
+    "obs_mean": 0.9535776972770691,
+    "n": 278
+   }
+  ],
+  "calibration_xthreat": [
+   {
+    "mean_pred": 0.001151263015344739,
+    "obs_mean": 0.0012845323653891683,
+    "n": 278
+   },
+   {
+    "mean_pred": 0.005262133665382862,
+    "obs_mean": 0.005197473336011171,
+    "n": 277
+   },
+   {
+    "mean_pred": 0.012288657017052174,
+    "obs_mean": 0.015031048096716404,
+    "n": 277
+   },
+   {
+    "mean_pred": 0.02406219206750393,
+    "obs_mean": 0.027010830119252205,
+    "n": 277
+   },
+   {
+    "mean_pred": 0.07856874912977219,
+    "obs_mean": 0.0927305668592453,
+    "n": 278
+   }
+  ],
+  "cf_spread": {
+   "retention": 0.11918053776025772,
+   "xthreat": 0.014970343559980392
+  }
+ },
+ "test_lightgbm": {
+  "retention": {
+   "r2": 0.6357074111139744,
+   "mae": 0.09898671436264089,
+   "mae_train_mean": 0.18529623148155652,
+   "pearson": 0.7974998188414513,
+   "spearman": 0.8057689513007605
+  },
+  "xthreat": {
+   "r2": 0.5758432050074412,
+   "mae": 0.014705001201681169,
+   "mae_train_mean": 0.027690305849663407,
+   "pearson": 0.7602692578403573,
+   "spearman": 0.8983407185050338
+  }
+ }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Run viewer</h1>
+  <div id="models" class="muted"></div>
+  <div id="filters">
+    <label>Split <select id="f-split"><option value="test">test</option><option value="val">val</option><option value="train">train</option><option value="all">all</option></select></label>
+    <label>Match <select id="f-match"></select></label>
+    <label>True type <select id="f-type"></select></label>
+    <label>Show <select id="f-outcome">
+      <option value="all">all runs</option>
+      <option value="hit">Model B top-1 correct</option>
+      <option value="miss">Model B top-1 wrong</option>
+      <option value="gain">scorer prefers another type</option>
+      <option value="shot">led to a shot or goal</option>
+    </select></label>
+    <label>Sort <select id="f-sort">
+      <option value="order">match order</option>
+      <option value="ptrue">lowest p(true type) first</option>
+      <option value="xthreat">highest xthreat first</option>
+      <option value="gain">largest scorer gain first</option>
+      <option value="ade">worst ADE first</option>
+    </select></label>
+  </div>
+  <div id="nav">
+    <button id="prev" title="Left arrow">&larr; Prev</button>
+    <span id="pos" class="muted"></span>
+    <button id="next" title="Right arrow">Next &rarr;</button>
+    <button id="rand" title="R">Random</button>
+  </div>
+</header>
+<main>
+  <aside id="side">
+    <details id="stats" open><summary>Filtered set</summary><div id="stats-body"></div></details>
+    <div id="list"></div>
+  </aside>
+  <section id="center">
+    <svg id="pitch" viewBox="-57 -37 114 74" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="controls">
+      <span class="grp">Model A
+        <label><input type="radio" name="model" value="final" checked> final</label>
+        <label><input type="radio" name="model" value="base"> baseline</label>
+        <label><input type="radio" name="model" value="both"> both</label>
+      </span>
+      <label><input type="checkbox" id="c-cv"> constant velocity</label>
+      <label><input type="checkbox" id="c-trails" checked> trails</label>
+      <label><input type="checkbox" id="c-vel" checked> velocity</label>
+      <span class="grp"><button id="b-all">all types</button><button id="b-def">default types</button><button id="b-none">none</button></span>
+    </div>
+    <div id="legend" class="muted"></div>
+  </section>
+  <section id="right">
+    <div id="title"></div>
+    <div id="summary"></div>
+    <div id="table-wrap"><table id="table"></table></div>
+    <p class="muted note">Values for run types other than the one that was made are counterfactual and not validated by the data: players pick the type that suits the situation, so the model's numbers for the other types are extrapolations.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

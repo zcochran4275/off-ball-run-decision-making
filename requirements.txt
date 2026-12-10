@@ -1,0 +1,19 @@
+# Python 3.12. Install a torch build for your machine first (CUDA for training; CPU is fine for everything else):
+#   https://pytorch.org/get-started/locally/
+torch
+torch-geometric
+kloppy==3.19.1
+pandas>=2.2,<3
+numpy
+scipy
+scikit-learn
+lightgbm
+matplotlib
+seaborn
+plotly
+tqdm
+requests
+pyarrow
+joblib
+threadpoolctl
+pytest

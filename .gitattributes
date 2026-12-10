@@ -1,0 +1,4 @@
+# Model checkpoints are stored with Git LFS (PLAN.md Q5). Run `git lfs install` once before cloning or committing.
+runs/**/*.pth filter=lfs diff=lfs merge=lfs -text
+runs/**/*.pt filter=lfs diff=lfs merge=lfs -text
+runs/**/*.joblib filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,45 @@
+{
+ "args": {
+  "name": "f2_early_s2",
+  "readout": "runner",
+  "use_type": 1,
+  "K": 1,
+  "hidden": 64,
+  "epochs": 12,
+  "bs": 32,
+  "lr": 0.001,
+  "knn": 6,
+  "stride": 2,
+  "no_cv": false,
+  "per_type_head": true,
+  "film_init": 0.0,
+  "lam_end": 0.0,
+  "dur_asym": 2.0,
+  "early_w": 3.0,
+  "lam_v0": 0.0,
+  "cv_gate": false,
+  "cv_scale": 0.5,
+  "type_drop": 0.0,
+  "type_token": true,
+  "lam_con": 2.0,
+  "huber": false,
+  "dropout": 0.1,
+  "wd": 0.0,
+  "balance": false,
+  "seed": 2,
+  "max_runs": 0
+ },
+ "best_val": 1.2790287733078003,
+ "test": {
+  "ade_min": 1.287593126296997,
+  "fde_min": 2.9085915088653564,
+  "ade_top": 1.287593126296997,
+  "fde_top": 2.9085915088653564,
+  "dur_ae": 9.654027938842773
+ },
+ "test_cv_baseline": {
+  "ade": 2.22456431388855,
+  "fde": 5.1255412101745605
+ },
+ "type_sensitivity_m_at_4s": 7.495671272277832
+}

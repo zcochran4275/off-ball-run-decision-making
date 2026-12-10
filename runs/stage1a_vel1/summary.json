@@ -1,0 +1,425 @@
+{
+  "model": "HistGradientBoostingClassifier",
+  "vel_end": 1,
+  "params": {
+    "max_iter": 400,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 80,
+    "l2_regularization": 5,
+    "random_state": 42,
+    "learning_rate": 0.1
+  },
+  "search": [
+    {
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.05
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.016294788741216842,
+        "average_precision": 0.09275812092483407,
+        "roc_auc": 0.8447638586474514,
+        "brier": 0.015839366785019127,
+        "log_loss": 0.07112506432173676,
+        "top_5pct_run_rate": 0.10039582583663188
+      }
+    },
+    {
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.1
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.01632292458248861,
+        "average_precision": 0.09646473107020866,
+        "roc_auc": 0.8521138310921336,
+        "brier": 0.015809830491872214,
+        "log_loss": 0.07033243894711991,
+        "top_5pct_run_rate": 0.10687297589060814
+      }
+    },
+    {
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.05
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.016251999749273275,
+        "average_precision": 0.09797150520703135,
+        "roc_auc": 0.8504104061044808,
+        "brier": 0.01578758007015334,
+        "log_loss": 0.07044405536689431,
+        "top_5pct_run_rate": 0.10399424253328536
+      }
+    },
+    {
+      "params": {
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.1
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.016147883722580945,
+        "average_precision": 0.09836291437360013,
+        "roc_auc": 0.8517108477969032,
+        "brier": 0.015816733420982696,
+        "log_loss": 0.07037514575988824,
+        "top_5pct_run_rate": 0.10363440086362001
+      }
+    },
+    {
+      "params": {
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.05
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.016296267834063568,
+        "average_precision": 0.09501937517738338,
+        "roc_auc": 0.85043315658373,
+        "brier": 0.01581183551405232,
+        "log_loss": 0.07046553691010109,
+        "top_5pct_run_rate": 0.10579345088161209
+      }
+    },
+    {
+      "params": {
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.1
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.016373558873128063,
+        "average_precision": 0.09704139171296702,
+        "roc_auc": 0.855019249531254,
+        "brier": 0.015823473867226653,
+        "log_loss": 0.07006903654723982,
+        "top_5pct_run_rate": 0.10543360921194675
+      }
+    },
+    {
+      "params": {
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.05
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.016219628775218962,
+        "average_precision": 0.09974781989648386,
+        "roc_auc": 0.8533131595434478,
+        "brier": 0.015784214942983495,
+        "log_loss": 0.07009517468993776,
+        "top_5pct_run_rate": 0.10543360921194675
+      }
+    },
+    {
+      "params": {
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.1
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.01616142957273583,
+        "average_precision": 0.09855555708265137,
+        "roc_auc": 0.8521365619757936,
+        "brier": 0.015819240492933373,
+        "log_loss": 0.07034554727618378,
+        "top_5pct_run_rate": 0.10399424253328536
+      }
+    },
+    {
+      "params": {
+        "max_iter": 400,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.05
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.01633472234237225,
+        "average_precision": 0.09692011190266085,
+        "roc_auc": 0.8531055638697462,
+        "brier": 0.0158120028375163,
+        "log_loss": 0.07019166960097245,
+        "top_5pct_run_rate": 0.10795250089960418
+      }
+    },
+    {
+      "params": {
+        "max_iter": 400,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.1
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.016365492706821742,
+        "average_precision": 0.09764884591484915,
+        "roc_auc": 0.856621972785175,
+        "brier": 0.01583554072253688,
+        "log_loss": 0.06994490890428001,
+        "top_5pct_run_rate": 0.10363440086362001
+      }
+    },
+    {
+      "params": {
+        "max_iter": 400,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.05
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.016063388449105608,
+        "average_precision": 0.10127038873805475,
+        "roc_auc": 0.8553143982982249,
+        "brier": 0.01579491572988708,
+        "log_loss": 0.06995480615846852,
+        "top_5pct_run_rate": 0.10831234256926953
+      }
+    },
+    {
+      "params": {
+        "max_iter": 400,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 80,
+        "l2_regularization": 5,
+        "random_state": 42,
+        "learning_rate": 0.1
+      },
+      "val": {
+        "rows": 55572,
+        "base_rate": 0.016807025120564312,
+        "mean_p": 0.01616142957273583,
+        "average_precision": 0.09855555708265137,
+        "roc_auc": 0.8521365619757936,
+        "brier": 0.015819240492933373,
+        "log_loss": 0.07034554727618378,
+        "top_5pct_run_rate": 0.10399424253328536
+      }
+    }
+  ],
+  "features": {
+    "numeric": [
+      "carrier_x",
+      "carrier_width",
+      "carrier_speed_lagged",
+      "carrier_forward_speed_lagged",
+      "carrier_nearest_defender",
+      "carrier_defenders_5m",
+      "runner_x",
+      "runner_width",
+      "runner_speed_lagged",
+      "runner_forward_speed_lagged",
+      "runner_lateral_speed_lagged",
+      "relative_x",
+      "relative_y",
+      "carrier_distance",
+      "passing_lane_defenders",
+      "runner_nearest_defender",
+      "runner_defenders_5m",
+      "defenders_ahead",
+      "space_ahead",
+      "defensive_line_x",
+      "distance_to_defensive_line",
+      "defensive_width",
+      "defensive_depth",
+      "offside_margin",
+      "estimated_offside",
+      "teammates_ahead",
+      "runner_penalty_area",
+      "carrier_penalty_area",
+      "runner_own_penalty_area",
+      "carrier_own_penalty_area",
+      "runner_distance_to_goal",
+      "carrier_distance_to_goal"
+    ],
+    "categorical": [
+      "position",
+      "phase",
+      "opposition_phase",
+      "runner_channel",
+      "carrier_channel",
+      "runner_third",
+      "carrier_third"
+    ],
+    "columns": [
+      "carrier_x",
+      "carrier_width",
+      "carrier_speed_lagged",
+      "carrier_forward_speed_lagged",
+      "carrier_nearest_defender",
+      "carrier_defenders_5m",
+      "runner_x",
+      "runner_width",
+      "runner_speed_lagged",
+      "runner_forward_speed_lagged",
+      "runner_lateral_speed_lagged",
+      "relative_x",
+      "relative_y",
+      "carrier_distance",
+      "passing_lane_defenders",
+      "runner_nearest_defender",
+      "runner_defenders_5m",
+      "defenders_ahead",
+      "space_ahead",
+      "defensive_line_x",
+      "distance_to_defensive_line",
+      "defensive_width",
+      "defensive_depth",
+      "offside_margin",
+      "estimated_offside",
+      "teammates_ahead",
+      "runner_penalty_area",
+      "carrier_penalty_area",
+      "runner_own_penalty_area",
+      "carrier_own_penalty_area",
+      "runner_distance_to_goal",
+      "carrier_distance_to_goal",
+      "position_AM",
+      "position_CB",
+      "position_CF",
+      "position_DM",
+      "position_LB",
+      "position_LCB",
+      "position_LDM",
+      "position_LF",
+      "position_LM",
+      "position_LW",
+      "position_LWB",
+      "position_RB",
+      "position_RCB",
+      "position_RDM",
+      "position_RF",
+      "position_RM",
+      "position_RW",
+      "position_RWB",
+      "phase_build_up",
+      "phase_chaotic",
+      "phase_create",
+      "phase_direct",
+      "phase_finish",
+      "phase_quick_break",
+      "phase_set_play",
+      "phase_transition",
+      "phase_unknown",
+      "opposition_phase_chaotic",
+      "opposition_phase_defending_direct",
+      "opposition_phase_defending_quick_break",
+      "opposition_phase_defending_set_play",
+      "opposition_phase_defending_transition",
+      "opposition_phase_high_block",
+      "opposition_phase_low_block",
+      "opposition_phase_medium_block",
+      "opposition_phase_unknown",
+      "runner_channel_center",
+      "runner_channel_half_space_left",
+      "runner_channel_half_space_right",
+      "runner_channel_wide_left",
+      "runner_channel_wide_right",
+      "carrier_channel_center",
+      "carrier_channel_half_space_left",
+      "carrier_channel_half_space_right",
+      "carrier_channel_wide_left",
+      "carrier_channel_wide_right",
+      "runner_third_attacking_third",
+      "runner_third_defensive_third",
+      "runner_third_middle_third",
+      "carrier_third_attacking_third",
+      "carrier_third_defensive_third",
+      "carrier_third_middle_third"
+    ]
+  },
+  "train": {
+    "rows": 264478,
+    "base_rate": 0.016583609978901837,
+    "mean_p": 0.016583473317683565,
+    "average_precision": 0.24749546792486207,
+    "roc_auc": 0.9167333868932511,
+    "brier": 0.014351544370097237,
+    "log_loss": 0.0597177804039722,
+    "top_5pct_run_rate": 0.17997580157289775
+  },
+  "val": {
+    "rows": 55572,
+    "base_rate": 0.016807025120564312,
+    "mean_p": 0.016365492706821742,
+    "average_precision": 0.09764884591484915,
+    "roc_auc": 0.856621972785175,
+    "brier": 0.01583554072253688,
+    "log_loss": 0.06994490890428001,
+    "top_5pct_run_rate": 0.10363440086362001
+  },
+  "test": {
+    "rows": 59141,
+    "base_rate": 0.016063306335706195,
+    "mean_p": 0.01608205363508207,
+    "average_precision": 0.11304716136312364,
+    "roc_auc": 0.8689111989645714,
+    "brier": 0.014961986616829202,
+    "log_loss": 0.06581205788983642,
+    "top_5pct_run_rate": 0.1169709263015551
+  },
+  "test_match_mean": {
+    "rows": 19713.666666666668,
+    "base_rate": 0.0162072369256795,
+    "mean_p": 0.016303027772721357,
+    "average_precision": 0.11570152579402972,
+    "roc_auc": 0.8686982165414321,
+    "brier": 0.015091690786903983,
+    "log_loss": 0.06627995888623384,
+    "top_5pct_run_rate": 0.11650498185059788
+  }
+}
