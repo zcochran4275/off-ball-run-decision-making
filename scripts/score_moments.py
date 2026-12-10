@@ -83,6 +83,8 @@ def main():
     scale = xthreat_scale([r for r in runs if r["match_id"] in set(train_m)])
     scorer = RunScorer(scale, device=device, traj="f2_early", typ="b1_runner", value="c2_xthreat", min_prob=0.15)
     print(f"xthreat scale {scale:.4f}", flush=True)
+    (OUT / "scorer.json").write_text(json.dumps(dict(xt_scale=scale, traj="f2_early", typ="b1_runner", value="c2_xthreat",
+                                                 min_prob=0.15, run_start="stage1b"), indent=2))
 
     # ---- 1. grid moments ----
     grid = pd.read_parquet(DATA / "grid" / "moments.parquet")

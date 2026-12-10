@@ -1,0 +1,8 @@
+{
+  "xt_scale": 0.04521926805330281,
+  "traj": "f2_early",
+  "typ": "b1_runner",
+  "value": "c2_xthreat",
+  "min_prob": 0.15,
+  "run_start": "stage1b"
+}

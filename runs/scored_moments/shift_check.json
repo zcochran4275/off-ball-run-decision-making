@@ -1,0 +1,9 @@
+{
+  "runs_compared": 5855,
+  "top1_actual_type_at_grid_moment": 0.6775405636208369,
+  "top1_actual_type_at_exact_start": 0.7511528608027327,
+  "same_argmax_type": 0.8300597779675492,
+  "mean_abs_diff_p_type": 0.16063092648983002,
+  "same_optimal_type": 0.78599487617421,
+  "value_actual_type_grid_vs_start_corr": 0.9719570476704872
+}

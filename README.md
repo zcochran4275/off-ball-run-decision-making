@@ -1,21 +1,92 @@
 # Off-Ball Run Decision Making
 
-Finds the common moments for each off-ball run type (overlap, underlap, behind, cross receiver, dropping off, and
-the other SkillCorner run types), checks whether players make those runs, and shows the optimal run type and
-route in each moment, including the runs a player didn't make.
+**SkillCorner X PySport Analytics Cup** · SkillCorner open data (20 A-League matches, tracking and dynamic events)
 
-Combines:
-- [common-run-moments-modeling](https://github.com/zcochran27/common-run-moments-modeling): when a run is usually made
-- [skill_corner_analytics_cup_tracking_data_research](https://github.com/zcochran4275/skill_corner_analytics_cup_tracking_data_research) (`prerun-models` branch): run type, route and value models
+## Abstract
 
-See [PLAN.md](PLAN.md) for the design and build plan. Data comes from
-[SkillCorner's open data](https://github.com/SkillCorner/opendata) and is not committed.
+#### Introduction
+
+Off-ball runs open space and create chances, but most evaluation looks only at the runs that were made.
+That leaves two questions unanswered: *when* should a player have run, and *which* run, along *which* route,
+was the best option at that moment? This project combines a model of **when** each run type is usually made
+with models of **what** a run would achieve. For each player, run type and second of possession it answers:
+is this a common moment for a run of type X, did the player make it, and what was the best run and route?
+
+#### Methods
+
+**Moments.** Every second of every player possession, each outfield teammate of the carrier is a row
+(378,519 rows). The label is whether that player starts a run within the next second (1.65% of rows), with the
+run's SkillCorner type (10 types, e.g. `run_ahead_of_the_ball`, `behind`, `overlap`).
+
+**Pre-run encoder.** The 2 s before a moment become a sequence of player/ball graphs (position, velocity,
+acceleration, runner and ball flags; kNN and hub edges). A graph transformer encodes each frame and a temporal
+transformer encodes the sequence. Four heads share this encoder:
+
+* **Run start:** P(run starts in the next 1 s), trained on 10% of negative moments with a prior correction.
+* **Model B (type):** P(type X | a run starts).
+* **Model A (route):** the route and duration of a run of a given type (a type token conditions the decoder).
+* **Model C (value):** for each type, P(the next pass is retained) and the xThreat gained. Value = retention × xThreat.
+
+**Common moments.** P(X) = P(run starts) × P(X | run). A moment is *common for X* when P(X) is in the top 5%
+for that type. Its outcome is: made X, made another type, or no run.
+
+**Best run.** Types with Model B probability ≥ 0.15 are plausible; the **optimal run** is the plausible type
+with the highest value, with Model A's route for it. Comparing it with what the player did gives a value gap.
+
+Matches are split 14 / 3 / 3 (train / val / test). Headline metrics are on the 3 test matches.
+
+#### Results
+
+| Model (test matches) | Result | Baseline |
+|---|---|---|
+| Run start: average precision / ROC-AUC | 0.238 / 0.935 | 0.089 / 0.820 (GBM on 39 hand-built features) |
+| Model B: top-1 / top-3 type accuracy | 0.685 / 0.932 | 0.625 / 0.898 (LightGBM) |
+| Model A: route error ADE / FDE (m) | 1.29 / 2.89 | 2.23 / 5.13 (constant velocity) |
+| Model C: retention R² / xThreat R² | 0.658 / 0.564 | 0.636 / 0.576 (LightGBM) |
+
+* **Common moments work as a "when".** Each type's common moments are 5% of moments but hold 77–93% of that
+  type's runs. In the test matches, a type's common moments have 14–19× its base rate of runs.
+* **The run made is usually the best plausible run.** For 58% of test runs the type made is the optimal type.
+  `pulling_half_space` and `pulling_wide` runs are the ones most often beaten by `run_ahead_of_the_ball`.
+* **Players.** Over all 20 matches, D. Arzani made 41 `run_ahead_of_the_ball` runs in common moments where
+  22.3 were expected, the most above expected, and also leads on the 3 test matches alone, where the
+  probabilities are out of sample. For `behind`, A. Kuen made 12 where 4.5 were expected.
+
+<img src="docs/figures/common_moments.png" width="900" />
+
+<img src="docs/figures/optimal_vs_made.png" width="520" />
+<img src="docs/figures/players_scatter.png" width="900" />
+
+A missed moment, re-scored from raw tracking in the notebook: the run ahead of the ball is the only plausible
+run (p = 0.95). `cross_receiver` and `behind` would be worth more, but Model B finds them implausible here.
+
+<img src="docs/figures/live_moment.png" width="700" />
+
+#### Applications
+
+* **Scouting and recruitment:** who makes the runs their situations call for, and who doesn't (runs above expected,
+  per run type, with the moments behind each number).
+* **Coaching:** pitch plots of a player's missed common moments with the optimal route drawn from where they stood.
+* **Opposition analysis:** which run types a team's situations call for, and how often they are made.
+
+#### Limits
+
+* Values for run types nobody chose in a situation are extrapolations: Model C only sees the type made.
+* Moments are scored up to 0.9 s before runs start; Model B's top-1 is 0.68 there against 0.75 at the start.
+* P(X) per type is 0.58–1.39 × the observed counts; common moments use ranks within a type, not levels.
+* Only runs that start during a player possession are on the grid (63% of runs; most of the rest start while a
+  pass travels). 20 matches, so per-player numbers are small, especially on the 3 test matches.
+
+## Notebook
+
+[`analysis.ipynb`](analysis.ipynb) reproduces every number and figure above from the files committed in
+`runs/`, with no data download and no GPU. Its last section downloads one test match and re-scores one moment
+from raw tracking with the committed checkpoints; it matches the committed P(X) to 6 decimals.
 
 ## Setup
 
 The trained checkpoints under `runs/` are stored with Git LFS. Run `git lfs install` once before cloning,
-otherwise they arrive as small pointer files. The large per-moment output tables are not in git: rerun
-`scripts/score_type.py`, `common_moments.py` and `score_moments.py` to rebuild them.
+otherwise they arrive as small pointer files.
 
 Python 3.12. Install a torch build for your machine first (CUDA for training), then:
 
@@ -25,67 +96,43 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 ```
 
-Run everything from the repo root.
+To open the notebook, also `pip install jupyter`.
+
+## Rebuilding everything
+
+Run from the repo root, in this order. The full rebuild takes several hours on one GPU and about 15 GB of disk
+(the 2 s windows for every moment).
 
 ```powershell
 python scripts/download_data.py            # raw files -> data/skillcorner, per-match caches -> data/open_v2
-python scripts/prepare_cache.py            # pre-run graphs (--workers to match your CPU)
-python scripts/build_prerun_cache.py       # outcome labels on each pre-run sample
-python scripts/build_run_labels.py         # data/open_v2/run_labels.pkl
-python -m pytest                           # includes the coordinate check (needs one downloaded match)
+python scripts/build_grid.py               # moment grid and run-start labels -> data/grid/moments.parquet
+python scripts/train_stage1a.py            # feature baseline for run start
+python scripts/build_windows.py            # 2 s graph windows for every moment (~14 GB)
+python scripts/train_stage1b.py            # run-start head on the encoder
+python scripts/compare_stage1.py           # 1a vs 1b, paired bootstrap
+bash scripts/phase3.sh                     # pre-run caches, labels, Models A (3 seeds), B, C and their evaluations
+python scripts/score_type.py               # Model B at every moment
+python scripts/common_moments.py           # P(X), common moments, calibration
+python scripts/score_moments.py            # optimal run at every moment and at every actual run start
+python scripts/player_summaries.py         # player tables, scatter, missed-moment plots
+python -m pytest                           # includes checks against the original pipelines (needs downloaded data)
 ```
 
 ## Layout
 
-- `src/obrdm/config.py`: paths, run types and their int ids, split seed, grid settings
-- `src/obrdm/data/`: download, open_v2 loaders, the 14/3/3 match split, coordinates, outcome labels, pre-run caches
-- `src/obrdm/graphs/`: per-frame graphs and stacked encoder tensors
-- `src/obrdm/models/`: `PreRunEncoder`, heads A/B/C, losses
-- `src/obrdm/scoring/`: `RunScorer`
+- `analysis.ipynb`: results notebook
+- `src/obrdm/data/`: download, the 14/3/3 match split, coordinates, the moment grid and labels, pre-run caches
+- `src/obrdm/graphs/`: per-frame graphs, stacked encoder tensors, windows at grid moments
+- `src/obrdm/models/`: `PreRunEncoder`, run-start head, Models A/B/C, losses
+- `src/obrdm/scoring/`: `RunScorer`, two-stage P(X) and common moments
+- `src/obrdm/players/`: player × run type summaries
 - `scripts/`: one script per step; `viewer/`: run viewer
-- `runs/`: checkpoints and metrics (`*.pth` not committed for now)
+- `runs/`: checkpoints (Git LFS), metrics, player tables and plots
+- `docs/`: [development log](docs/development_log.md), [stage-1 selection](docs/stage1_selection.md),
+  [retraining check](docs/phase3_retrain.md); `PLAN.md`: the plan and decisions
 
-## Status
+## Credits
 
-- **Phase 0 (scaffold): done.** Code from both projects is in one package. The match split is
-  train 14 / val `1899585 2007721 2013725` / test `1927964 2017461 1959846`. The common-run and prerun coordinate
-  conventions agree to within 1e-13 m on match 1927964 (`tests/test_coordinates.py`).
-- **Phase 1 (moment grid): done.** `python scripts/build_grid.py` writes `data/grid/moments.parquet`, per-match
-  coverage JSON and `coverage_summary.csv`. Moments fall only during player possessions (decision Q2).
-  There are 379,191 rows over 20 matches, and 1.65% start a run in the next 1 s. 6,275 of the 9,898 runs (63%)
-  land on a grid moment. Of the runs that miss, 77% start between possessions (mostly while a pass is travelling),
-  20% are by a player with no row at that moment (usually the carrier), and 3% start in the other team's possession. Coverage
-  by type ranges from 47% (`dropping_off`, `underlap`) to 79% (`behind`).
-- **Phase 2 (stage 1, P(run starts in the next 1 s)): done. 1b, the encoder head, is selected.** On the test
-  matches it scores AP 0.238 and ROC-AUC 0.935, against 0.090 and 0.820 for the 1a GBM. See
-  [docs/stage1_selection.md](docs/stage1_selection.md). Steps: `scripts/train_stage1a.py`,
-  `scripts/build_windows.py` (pre-run windows for every moment, ~14 GB, reused in Phase 5),
-  `scripts/train_stage1b.py`, `scripts/compare_stage1.py`.
-- **Pipeline fixes compared with prerun-models** (both in `add_velocity_acceleration_to_tracking`; `legacy=True`
-  restores the old behaviour). Ball velocity and acceleration are now taken frame by frame. Before, they were
-  taken across rows sorted by player id as a string, which corrupted one frame of the ball's features in some
-  windows. Directions of zero-length vectors are now 0. Before, they came from rounding noise and so differed
-  between readers. The `open_v2` caches have to be rebuilt with these fixes before Phase 3.
-- **Phase 3 (A, B and C retrained): done.** `bash scripts/phase3.sh`. Every test metric is within about 2% of the
-  old checkpoints (A ADE 1.290, FDE 2.894; B top-1 0.685; C retention R² 0.658, xThreat R² 0.564). See
-  [docs/phase3_retrain.md](docs/phase3_retrain.md).
-- **Phase 4 (common moments per type): done.** `scripts/score_type.py` (Model B at every grid moment), then
-  `scripts/common_moments.py`: P(X) = p_run × p_type[X], and each type's top 5% are its common moments
-  (18,926 per type). Those common moments contain 77% (`run_ahead_of_the_ball`) to 93% (`dropping_off`) of each
-  type's runs that land on the grid. In the test matches, the predicted number of runs of a type is 0.58–1.39 ×
-  the observed number. `cross_receiver` and `underlap` are under-predicted; `behind` and `pulling_wide` are
-  over-predicted. Outputs are in `runs/common_moments/` (`moments.parquet` has every scored row's probabilities,
-  common flags and outcome: made X / made another type / no run).
-- **Phase 5 (optimal run per moment): done.** `scripts/score_moments.py` runs RunScorer (A f2_early, B b1_runner,
-  C c2_xthreat, plausible types p ≥ 0.15) on every grid moment (378,519) and on every actual run at its exact start
-  (9,199). Test runs: Model A's route for the actual type has ADE 1.29 / FDE 2.89 m; the type made is the optimal one
-  in 58% of runs; mean value gap (optimal − made) 0.0014. Shift check, 5,855 runs on the grid: the grid moment
-  (up to 0.9 s before the start) gives Model B top-1 0.68 vs 0.75 at the exact start, the same optimal type 79% of
-  the time, and value correlation 0.97. Outputs in `runs/scored_moments/` (per-moment table, optimal routes, all 10
-  routes for common moments).
-- **Phase 6 (player summaries): done.** `scripts/player_summaries.py` writes `runs/players/summary_test.csv`
-  (3 test matches, out-of-sample) and `summary_all.csv` (all 20; in-sample on the 14 train matches), one row per
-  player × type: common moments and possessions, made X, expected, made another type (own category), missed, value
-  gaps by outcome, route error against the optimal route. Plus `missed_moments.parquet`, an interactive scatter per
-  scope and pitch plots of each type's most-missing players' highest-P(X) missed moments with the optimal route.
-  Moment counts overstate distinct situations about 1.7×, so the possession-level columns are the ones to quote.
+Builds on two earlier projects: *common-run-moments-modeling* (when runs are usually made) and the
+*prerun-models* branch of *skill_corner_analytics_cup_tracking_data_research* (route, type and value models).
+Data: SkillCorner open data.
