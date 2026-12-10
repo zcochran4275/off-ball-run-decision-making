@@ -93,7 +93,7 @@ def main():
         if m["nll"] < best:
             best = m["nll"]
             torch.save(model.state_dict(), os.path.join(out_dir, "best.pth"))
-    model.load_state_dict(torch.load(os.path.join(out_dir, "best.pth"), weights_only=True))
+    model.load_state_dict(torch.load(os.path.join(out_dir, "best.pth"), weights_only=True, map_location="cpu"))
     test_m_ = metrics(*evaluate(model, te_l, device))
 
     # baselines on the same matches

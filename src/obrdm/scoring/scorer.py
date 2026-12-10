@@ -56,7 +56,7 @@ class RunScorer:
                  min_prob=0.15):
         self.device, self.xt_scale, self.top_k, self.min_prob = device, xt_scale, top_k, min_prob
         def load(m, name):
-            m.load_state_dict(torch.load(os.path.join(RUNS, name, "best.pth"), weights_only=True))
+            m.load_state_dict(torch.load(os.path.join(RUNS, name, "best.pth"), weights_only=True, map_location="cpu"))
             return m.to(device).eval()
 
         self.traj = load_traj(traj, device)

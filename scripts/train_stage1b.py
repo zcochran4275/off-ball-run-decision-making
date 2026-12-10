@@ -39,7 +39,7 @@ KEY = ["match_id", "frame_id", "player_id"]
 
 
 def load_match(mid):
-    return torch.load(WIN / f"{mid}.pt", weights_only=True)      # tensors, lists and dicts only
+    return torch.load(WIN / f"{mid}.pt", weights_only=True, map_location="cpu")      # tensors, lists and dicts only
 
 
 def records(mid, labels, keep=None):
@@ -135,7 +135,7 @@ def main():
             best = mv["log_loss"]
             torch.save(model.state_dict(), OUT / "best.pth")
 
-    model.load_state_dict(torch.load(OUT / "best.pth", weights_only=True))
+    model.load_state_dict(torch.load(OUT / "best.pth", weights_only=True, map_location="cpu"))
     del train, val
     scores = []
     for m in sorted(grid.match_id.unique()):

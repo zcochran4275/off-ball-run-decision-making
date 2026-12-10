@@ -50,7 +50,7 @@ def build_stacked(knn=6, hub_k=8, stride=1):
     """One dict per run: stk (x, edge_index, edge_attr, n_nodes), target, type_id, labels. Cached on disk."""
     path = stacked_path(knn, stride)
     if os.path.exists(path):
-        return torch.load(path, weights_only=False)   # our own cache, plain dicts of tensors
+        return torch.load(path, weights_only=False, map_location="cpu")   # our own cache, plain dicts of tensors
     out = []
     for p in sorted(glob.glob(os.path.join(DATA, "prerun", "*.pkl"))):
         with open(p, "rb") as f:

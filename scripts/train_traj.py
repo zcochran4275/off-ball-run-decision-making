@@ -158,7 +158,7 @@ def main():
             best = v[key]
             torch.save(model.state_dict(), os.path.join(out_dir, "best.pth"))
 
-    model.load_state_dict(torch.load(os.path.join(out_dir, "best.pth"), weights_only=True))
+    model.load_state_dict(torch.load(os.path.join(out_dir, "best.pth"), weights_only=True, map_location="cpu"))
     test_res = run_eval(model, te_l, device)
     cv_ade, cv_fde = cv_baseline(te_l, device)
     sens = None

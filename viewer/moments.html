@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Moments Viewer</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  main { grid-template-columns: 270px minmax(520px, 1.35fr) minmax(470px, 1fr); }
+  @media (max-width: 1250px) { main { grid-template-columns: 1fr; } }
+  #player-card table { width: 100%; }
+  #list .row .px { font-variant-numeric: tabular-nums; color: var(--muted); }
+  #player-card { padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  #player-card h3 { margin: 0 0 4px; font-size: 13px; }
+  #player-card table td { padding: 1px 2px; border: 0; }
+  #player-card table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .out-0 { background: var(--good); } .out-1 { background: #e08e0b; } .out-2 { background: var(--muted); }
+  a.switch { font-size: 12px; color: var(--accent); }
+  tr.type-row.opt td:first-child { font-weight: 700; }
+  .badge.c { border-color: var(--accent); color: var(--accent); }
+  .badge.m { background: var(--good); color: #fff; border-color: var(--good); }
+  .badge.o { border-color: var(--ink); color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Common moments</h1>
+  <a class="switch" href="index.html">run viewer &rarr;</a>
+  <div id="filters">
+    <label>Run type <select id="f-type"></select></label>
+    <label>Player <select id="f-player"></select></label>
+    <label>Outcome <select id="f-outcome">
+      <option value="all">all</option>
+      <option value="0">made this type</option>
+      <option value="1">made another type</option>
+      <option value="2">no run</option>
+    </select></label>
+    <label>Match <select id="f-match"></select></label>
+    <label>Sort <select id="f-sort">
+      <option value="order">match order</option>
+      <option value="px">highest P(type) first</option>
+      <option value="gap">largest value gap first</option>
+    </select></label>
+  </div>
+  <div id="nav">
+    <button id="prev" title="Left arrow">&larr; Prev</button>
+    <span id="pos" class="muted"></span>
+    <button id="next" title="Right arrow">Next &rarr;</button>
+    <button id="rand" title="R">Random</button>
+  </div>
+</header>
+<main>
+  <aside id="side">
+    <div id="player-card"></div>
+    <div id="list"></div>
+  </aside>
+  <section id="center">
+    <svg id="pitch" viewBox="-57 -37 114 74" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="controls">
+      <label><input type="checkbox" id="c-trails" checked> 1 s trails</label>
+      <label><input type="checkbox" id="c-actual" checked> actual run</label>
+      <span class="grp"><button id="b-plaus">plausible types</button><button id="b-all">all types</button><button id="b-none">none</button></span>
+    </div>
+    <div id="legend" class="muted"></div>
+  </section>
+  <section id="right">
+    <div id="title"></div>
+    <div id="summary"></div>
+    <div id="table-wrap"><table id="table"></table></div>
+    <p class="muted note">A moment is common for a run type when P(that type starts in the next 1 s) is in the top 5% of
+      all moments for the type. Routes are Model A's prediction for each type from the player's position; the
+      optimal type is the plausible type (Model B &ge; 0.15) with the highest value = retention &times; xThreat.
+      Values for types the player did not choose are counterfactual and not validated by the data.
+      Attacking left to right; the scene is 0.1 s before the moment, where the 2 s model window ends.</p>
+  </section>
+</main>
+<script src="moments.js"></script>
+</body>
+</html>

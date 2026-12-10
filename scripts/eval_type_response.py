@@ -46,7 +46,7 @@ def load_model(name, train):
                         per_type_head=a.get("per_type_head", False), film_init=a.get("film_init", 0.0),
                         cv_gate=a.get("cv_gate", False), cv_scale=a.get("cv_scale", 1.0),
                         type_drop=a.get("type_drop", 0.0), type_token=a.get("type_token", False))
-    m.load_state_dict(torch.load(os.path.join(RUNS, name, "best.pth"), weights_only=True))
+    m.load_state_dict(torch.load(os.path.join(RUNS, name, "best.pth"), weights_only=True, map_location="cpu"))
     return m.eval(), a
 
 
