@@ -3,7 +3,7 @@ import json
 
 import numpy as np
 
-from obrdm.config import N_TEST, N_VAL, RAW, SPLIT_SEED
+from obrdm.config import N_TEST, N_VAL, SPLIT_SEED
 
 
 def match_split(match_ids, n_val=N_VAL, n_test=N_TEST, seed=SPLIT_SEED):
@@ -17,11 +17,9 @@ def match_split(match_ids, n_val=N_VAL, n_test=N_TEST, seed=SPLIT_SEED):
 
 
 def all_match_ids():
-    """Match ids from the downloaded matches.json (run scripts/download_data.py first)."""
-    path = RAW / "matches.json"
-    if not path.exists():
-        raise FileNotFoundError(f"{path} not found: run scripts/download_data.py first")
-    return [str(m["id"]) for m in json.loads(path.read_text(encoding="utf-8"))]
+    """Match ids from data/skillcorner/matches.json (a few KB; downloaded on first use)."""
+    from obrdm.data.download import download
+    return [str(m["id"]) for m in json.loads(download("matches.json").read_text(encoding="utf-8"))]
 
 
 def get_split():
